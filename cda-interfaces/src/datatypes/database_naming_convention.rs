@@ -470,9 +470,11 @@ impl Default for DatabaseNamingConvention {
                             "_start".to_owned(),
                             "_stop".to_owned(),
                             "_requestresults".to_owned(),
+                            "_results".to_owned(),
                             "_start_func".to_owned(),
                             "_stop_func".to_owned(),
                             "_requestresults_func".to_owned(),
+                            "_results_func".to_owned(),
                         ],
                     ),
                 ),
@@ -679,7 +681,12 @@ mod tests {
     #[test]
     fn test_trim_routine_name_trims_routine_subfunctions() {
         let conv = DatabaseNamingConvention::default();
-        assert_eq!(conv.trim_routine_name("Routine_part_start"), "Routine_part");
+        for affix in ["start", "requestresults", "results", "results_func"] {
+            assert_eq!(
+                conv.trim_routine_name(&format!("Routine_part_{affix}")),
+                "Routine_part"
+            );
+        }
     }
 
     #[test]
